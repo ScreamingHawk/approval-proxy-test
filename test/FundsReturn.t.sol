@@ -24,7 +24,7 @@ contract FundsReturnTest is Test {
     function test_returnFunds(address recipient, uint256 amount) public {
         token.mint(address(this), amount);
         token.approve(address(approvalProxy), amount);
-        fundsReturn.returnFunds(address(approvalProxy), address(token), address(this), recipient, amount);
+        fundsReturn.returnFunds(address(approvalProxy), address(token), recipient, amount);
         assertEq(token.balanceOf(address(this)), 0);
         assertEq(token.balanceOf(address(fundsReturn)), 0);
         assertEq(token.balanceOf(recipient), amount);
